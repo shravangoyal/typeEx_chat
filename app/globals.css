@@ -6,3 +6,9 @@ body {
 body {
   @apply bg-gray-100;
 }
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}

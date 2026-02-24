@@ -25,7 +25,7 @@ export default function ConversationItem({
   return (
     <div
       onClick={() => setConversationId(c._id)}
-      className={`flex items-center gap-2 p-2 border-b cursor-pointer hover:bg-gray-100 transition ${
+      className={`flex items-center gap-2 p-2 cursor-pointer hover:bg-gray-100 transition ${
         conversationId === c._id
           ? "bg-linear-to-r from-blue-100 to-purple-100"
           : isUnread

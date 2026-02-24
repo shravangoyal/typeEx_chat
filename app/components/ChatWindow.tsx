@@ -6,7 +6,7 @@ import { useMutation, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { formatMessageTime } from "../lib/formatTime";
 
-export default function ChatWindow({ conversationId }: any) {
+export default function ChatWindow({ conversationId, onBack }: any) {
   const { user } = useUser();
   const [text, setText] = useState("");
 
@@ -71,7 +71,8 @@ export default function ChatWindow({ conversationId }: any) {
     };
   }, []);
 
-  if (!messages || !me || !conversation || !users) return <p>Loading...</p>;
+  if (!messages || !me || !conversation || !users)
+    return <p>Loading Chat...</p>;
 
   const otherUserId = conversation.members.find((id) => id !== me._id);
   const otherUser = users.find((u) => u._id === otherUserId);
@@ -83,6 +84,12 @@ export default function ChatWindow({ conversationId }: any) {
     <div className="h-full flex flex-col overflow-hidden bg-white rounded">
       {/* Header */}
       <div className="p-3 border-b flex items-center gap-2 bg-white">
+        {/* Back button mobile */}
+        {onBack && (
+          <button className="md:hidden text-lg mr-1" onClick={onBack}>
+            ←
+          </button>
+        )}
         {otherUser && (
           <>
             <img
