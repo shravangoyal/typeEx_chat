@@ -14,7 +14,7 @@ export const useSyncUser = () => {
 
     createUser({
       clerkId: user.id,
-      name: user.fullName || "No Name",
+      name: user.fullName || "User",
       image: user.imageUrl,
     });
   }, [user, createUser]);

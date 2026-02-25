@@ -24,6 +24,7 @@ export default function ChatWindow({ conversationId, onBack }: any) {
   const conversation = useQuery(api.conversations.getConversationById, {
     id: conversationId,
   });
+
   const users = useQuery(api.users.getUsers, { clerkId: user?.id || "" });
   const messages = useQuery(api.messages.getMessages, { conversationId });
 

@@ -62,6 +62,7 @@ export const markAsRead = mutation({
     });
   },
 });
+
 export const setTyping = mutation({
   args: {
     conversationId: v.id("conversations"),

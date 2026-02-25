@@ -51,6 +51,7 @@ export const getUserById = query({
     return await ctx.db.get(args.id);
   },
 });
+
 export const setOnline = mutation({
   args: {
     clerkId: v.string(),

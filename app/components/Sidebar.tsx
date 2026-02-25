@@ -27,7 +27,8 @@ export default function Sidebar({ setConversationId, conversationId }: any) {
     api.conversations.createOrGetConversation,
   );
 
-  if (!users || !me || !conversations) return <p className="p-3">Loading...</p>;
+  if (!users || !me || !conversations)
+    return <p className="p-3">Loading Conversations...</p>;
 
   // 🔎 filter users only
   const filteredUsers = users.filter((u) =>
