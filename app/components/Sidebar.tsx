@@ -1,14 +1,16 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useUser } from "@clerk/nextjs";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import ConversationItem from "./ConversationItem";
 
-export default function Sidebar({ setConversationId, conversationId }: any) {
+export default function Sidebar({ conversationId }: any) {
   const { user } = useUser();
   const [search, setSearch] = useState("");
+  const router = useRouter();
 
   const users = useQuery(api.users.getUsers, {
     clerkId: user?.id || "",
@@ -62,8 +64,9 @@ export default function Sidebar({ setConversationId, conversationId }: any) {
             c={c}
             me={me}
             otherUser={otherUser}
-            conversationId={conversationId}
-            setConversationId={setConversationId}
+            // conversationId={conversationId}
+            // setConversationId={setConversationId}
+            onClick={() => router.push(`/chat/${c._id}`)}
           />
         );
       })}
@@ -95,7 +98,8 @@ export default function Sidebar({ setConversationId, conversationId }: any) {
               user2: u._id,
             });
 
-            setConversationId(convoId);
+            // setConversationId(convoId);
+            router.push(`/chat/${convoId}`);
           }}
           className="flex items-center gap-2 p-2 hover:bg-gray-100 rounded cursor-pointer"
         >

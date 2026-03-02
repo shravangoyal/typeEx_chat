@@ -2,14 +2,13 @@
 
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
+import { useRouter, useParams } from "next/navigation";
 
-export default function ConversationItem({
-  c,
-  me,
-  otherUser,
-  conversationId,
-  setConversationId,
-}: any) {
+export default function ConversationItem({ c, me, otherUser }: any) {
+  const router = useRouter();
+  const params = useParams();
+  const activeId = params?.id;
+
   const unreadCount = useQuery(api.messages.getUnreadCount, {
     conversationId: c._id,
     userId: me._id,
@@ -20,13 +19,13 @@ export default function ConversationItem({
   const isUnread =
     c.updatedAt &&
     (!lastSeenEntry || lastSeenEntry.seenAt < c.updatedAt) &&
-    conversationId !== c._id;
+    activeId !== c._id;
 
   return (
     <div
-      onClick={() => setConversationId(c._id)}
+      onClick={() => router.push(`/chat/${c._id}`)}
       className={`flex items-center gap-2 p-2 cursor-pointer hover:bg-gray-100 transition ${
-        conversationId === c._id
+        activeId === c._id
           ? "bg-linear-to-r from-blue-100 to-purple-100"
           : isUnread
             ? "bg-blue-50"

@@ -9,6 +9,7 @@ import { formatMessageTime } from "../lib/formatTime";
 export default function ChatWindow({ conversationId, onBack }: any) {
   const { user } = useUser();
   const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
 
   const messagesRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -73,10 +74,11 @@ export default function ChatWindow({ conversationId, onBack }: any) {
   }, []);
 
   if (!messages || !me || !conversation || !users)
-    return <p>Loading Chat...</p>;
+    return <p>Chat is loading..</p>;
 
   const otherUserId = conversation.members.find((id) => id !== me._id);
   const otherUser = users.find((u) => u._id === otherUserId);
+
   const typingUser = conversation.typing?.find(
     (t) => t.userId !== me._id && t.isTyping,
   );
@@ -181,13 +183,27 @@ export default function ChatWindow({ conversationId, onBack }: any) {
         />
 
         <button
-          className="bg-blue-500 text-white px-4 rounded"
+          disabled={sending}
+          className={`px-4 rounded text-white ${
+            sending
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-blue-500 hover:bg-blue-600"
+          }`}
           onClick={async () => {
-            if (!text.trim()) return;
+            if (!text.trim() || sending) return;
+            try {
+              setSending(true);
 
-            await sendMessage({ conversationId, senderId: me._id, text });
-            setTyping({ conversationId, userId: me._id, isTyping: false });
-            setText("");
+              await sendMessage({ conversationId, senderId: me._id, text });
+              setTyping({ conversationId, userId: me._id, isTyping: false });
+
+              setText("");
+              setTimeout(() => {
+                bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+              }, 50);
+            } finally {
+              setSending(false);
+            }
           }}
         >
           Send
